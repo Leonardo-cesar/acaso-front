@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api, ApiError, getToken, setToken } from "@/lib/api";
 import { connectRealtime } from "@/lib/realtime";
@@ -8,6 +9,7 @@ import { preview, type Conversation, type Filters, type Me, type Message } from 
 import { AuthScreen } from "./AuthScreen";
 import { Avatar } from "./Avatar";
 import { ChatPanel, type Outgoing } from "./ChatPanel";
+import { DeleteAccountDialog } from "./DeleteAccountDialog";
 import { Moderation } from "./Moderation";
 import { ReportDialog } from "./ReportDialog";
 import { SearchPanel } from "./SearchPanel";
@@ -83,6 +85,7 @@ function Home({ me, token, onLogout }: { me: Me; token: string; onLogout: () => 
   const [reporting, setReporting] = useState(false);
   const [onlyFavorites, setOnlyFavorites] = useState(false);
   const [moderating, setModerating] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   // null = este navegador não tem push (ou ainda não sabemos).
   const [push, setPush] = useState<"on" | "off" | null>(null);
   const [pushError, setPushError] = useState("");
@@ -407,6 +410,18 @@ function Home({ me, token, onLogout }: { me: Me; token: string; onLogout: () => 
             </ul>
           )}
         </nav>
+
+        <footer className="flex flex-wrap gap-x-3 gap-y-1 border-t border-line px-4 py-2.5 text-xs text-muted">
+          <Link href="/termos" target="_blank" className="hover:text-ink">
+            Termos
+          </Link>
+          <Link href="/privacidade" target="_blank" className="hover:text-ink">
+            Privacidade
+          </Link>
+          <button className="ml-auto hover:text-danger" onClick={() => setDeleting(true)}>
+            Excluir conta
+          </button>
+        </footer>
       </aside>
 
       <main className={`min-w-0 flex-1 md:block ${pane === "main" ? "block" : "hidden"}`}>
@@ -435,6 +450,16 @@ function Home({ me, token, onLogout }: { me: Me; token: string; onLogout: () => 
           />
         )}
       </main>
+
+      {deleting && (
+        <DeleteAccountDialog
+          onClose={() => setDeleting(false)}
+          onDeleted={() => {
+            setToken(null);
+            onLogout();
+          }}
+        />
+      )}
 
       {reporting && active && (
         <ReportDialog name={active.other.name} onSubmit={report} onClose={() => setReporting(false)} />

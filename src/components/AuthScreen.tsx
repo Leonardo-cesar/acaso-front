@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { api, ApiError, setToken } from "@/lib/api";
+import { LEGAL } from "@/lib/legal";
 import type { Gender, Me } from "@/lib/types";
 
 type Session = { token: string; user: Me };
@@ -24,7 +26,15 @@ export function AuthScreen({ onAuth }: { onAuth: (me: Me, token: string) => void
     try {
       const session =
         mode === "register"
-          ? await api<Session>("POST", "/register", { name, email, password, birthdate, gender })
+          ? await api<Session>("POST", "/register", {
+              name,
+              email,
+              password,
+              birthdate,
+              gender,
+              terms: adult,
+              terms_version: LEGAL.version,
+            })
           : await api<Session>("POST", "/login", { email, password });
       setToken(session.token);
       onAuth(session.user, session.token);
@@ -113,7 +123,17 @@ export function AuthScreen({ onAuth }: { onAuth: (me: Me, token: string) => void
                   onChange={(e) => setAdult(e.target.checked)}
                   required
                 />
-                <span>Tenho 18 anos ou mais e aceito as regras: sem nudez, assédio, ofensa ou spam.</span>
+                <span>
+                  Tenho 18 anos ou mais e aceito os{" "}
+                  <Link href="/termos" target="_blank" className="font-medium text-brand underline underline-offset-2">
+                    Termos de Uso
+                  </Link>{" "}
+                  e a{" "}
+                  <Link href="/privacidade" target="_blank" className="font-medium text-brand underline underline-offset-2">
+                    Política de Privacidade
+                  </Link>
+                  .
+                </span>
               </label>
             </>
           )}
@@ -141,6 +161,15 @@ export function AuthScreen({ onAuth }: { onAuth: (me: Me, token: string) => void
           >
             {register ? "Entrar" : "Criar conta"}
           </button>
+        </p>
+
+        <p className="mt-6 flex justify-center gap-4 text-xs text-muted">
+          <Link href="/termos" className="hover:text-ink">
+            Termos de Uso
+          </Link>
+          <Link href="/privacidade" className="hover:text-ink">
+            Privacidade
+          </Link>
         </p>
       </div>
     </main>

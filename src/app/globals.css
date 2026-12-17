@@ -72,3 +72,45 @@ button {
     @apply block w-full px-4 py-2.5 text-left text-sm transition hover:bg-bg;
   }
 }
+
+/* Textos longos (Termos de Uso e Política de Privacidade). */
+.legal {
+  line-height: 1.7;
+}
+
+.legal h1 {
+  @apply text-3xl font-semibold tracking-tight;
+}
+
+.legal h2 {
+  @apply mt-10 mb-3 scroll-mt-6 text-xl font-semibold tracking-tight;
+}
+
+.legal h3 {
+  @apply mt-6 mb-2 font-semibold;
+}
+
+.legal p {
+  @apply my-3;
+}
+
+.legal ul {
+  @apply my-3 list-disc space-y-1.5 pl-5;
+}
+
+.legal a {
+  @apply font-medium text-brand underline underline-offset-2;
+}
+
+.legal table {
+  @apply my-4 w-full min-w-[34rem] border-collapse text-sm;
+}
+
+.legal th,
+.legal td {
+  @apply border border-line px-3 py-2 text-left align-top;
+}
+
+.legal th {
+  @apply bg-surface font-semibold;
+}
