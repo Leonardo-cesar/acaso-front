@@ -1,26 +1,74 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --bg: #f7f4ee;
+  --surface: #ffffff;
+  --ink: #1c1a17;
+  --muted: #6f6a61;
+  --line: #e4dfd5;
+  --brand: #c8452a;
+  --brand-ink: #ffffff;
+  --danger: #b3261e;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg: #131210;
+    --surface: #1d1b18;
+    --ink: #f1ede6;
+    --muted: #a39d92;
+    --line: #322f2a;
+    --brand: #ec6a4c;
+    --brand-ink: #1a0d08;
+    --danger: #f2877f;
   }
 }
 
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-geist-sans);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .input {
+    @apply w-full rounded-xl border border-line bg-bg px-3 py-2.5 text-[15px] text-ink placeholder:text-muted;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-xl bg-brand px-4 py-2 font-semibold text-brand-ink transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-xl border border-line px-4 py-2 font-medium transition hover:bg-bg;
+  }
+
+  .icon-btn {
+    @apply flex size-10 items-center justify-center rounded-full text-xl transition hover:bg-bg;
+  }
+
+  .menu-item {
+    @apply block w-full px-4 py-2.5 text-left text-sm transition hover:bg-bg;
+  }
 }

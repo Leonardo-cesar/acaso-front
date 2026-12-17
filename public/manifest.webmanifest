@@ -1,0 +1,11 @@
+{
+  "name": "Acaso",
+  "short_name": "Acaso",
+  "description": "Bate-papo a dois, ao acaso.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f4ee",
+  "theme_color": "#c8452a",
+  "lang": "pt-BR",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
