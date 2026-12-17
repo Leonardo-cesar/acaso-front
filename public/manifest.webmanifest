@@ -2,7 +2,7 @@
   "name": "Acaso",
   "short_name": "Acaso",
   "description": "Bate-papo a dois, ao acaso.",
-  "start_url": "/",
+  "start_url": "/chat",
   "display": "standalone",
   "background_color": "#f7f4ee",
   "theme_color": "#c8452a",

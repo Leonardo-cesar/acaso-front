@@ -51,9 +51,13 @@ export function AuthScreen({ onAuth }: { onAuth: (me: Me, token: string) => void
     <main className="flex min-h-dvh items-center justify-center p-5">
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl bg-brand text-2xl font-bold text-brand-ink">
+          <Link
+            href="/"
+            aria-label="Página inicial"
+            className="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl bg-brand text-2xl font-bold text-brand-ink"
+          >
             a
-          </div>
+          </Link>
           <h1 className="text-2xl font-semibold tracking-tight">Converse com alguém novo</h1>
           <p className="mt-2 text-sm text-muted">
             Um papo a dois, ao acaso. Diga quem você quer conhecer e a gente encontra.
@@ -164,6 +168,9 @@ export function AuthScreen({ onAuth }: { onAuth: (me: Me, token: string) => void
         </p>
 
         <p className="mt-6 flex justify-center gap-4 text-xs text-muted">
+          <Link href="/" className="hover:text-ink">
+            Conheça o app
+          </Link>
           <Link href="/termos" className="hover:text-ink">
             Termos de Uso
           </Link>

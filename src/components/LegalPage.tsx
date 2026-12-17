@@ -11,8 +11,8 @@ export function LegalPage({ title, children }: { title: string; children: React.
             <span className="flex size-8 items-center justify-center rounded-lg bg-brand font-bold text-brand-ink">a</span>
             {LEGAL.service}
           </Link>
-          <Link href="/" className="ml-auto text-sm text-muted hover:text-ink">
-            Voltar ao app
+          <Link href="/chat" className="ml-auto text-sm text-muted hover:text-ink">
+            Abrir o app
           </Link>
         </div>
       </header>

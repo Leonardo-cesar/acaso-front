@@ -8,8 +8,15 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "Acaso: converse com alguém novo",
-  description: "Bate-papo a dois, ao acaso. Diga quem você quer conhecer e comece a conversar. Só para maiores de 18.",
+  title: "Acaso: bate-papo a dois com alguém novo",
+  description:
+    "Converse com alguém que você ainda não conhece. O Acaso sorteia uma pessoa para um papo a dois, com texto, fotos e áudios. Grátis, direto no navegador, só para maiores de 18.",
+  openGraph: {
+    title: "Acaso: bate-papo a dois com alguém novo",
+    description: "Diga quem você quer conhecer, mande um oi e veja até onde a conversa vai.",
+    type: "website",
+    locale: "pt_BR",
+  },
   manifest: "/manifest.webmanifest",
   icons: { icon: "/icon.svg", apple: "/icon.svg" },
   appleWebApp: { capable: true, title: "Acaso", statusBarStyle: "default" },
